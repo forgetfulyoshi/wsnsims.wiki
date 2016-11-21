@@ -1,12 +1,12 @@
 # IDM-kMDC TSP Implementation
 This implementation has some very weird edge cases. In particular, there is no provision made for when a node's collection point should actually be placed inside it's communication radius. Instead, the algorithm as published always puts the collection point on the edge of radius. To illustrate this, consider three segments forming an obtuse triangle with height r/2 and base length r * n where r is the communication radius of a segment and n > 2. In addition, assume that the two segments at the base of the triangle are part of the convex hull around all segments.
-``
-           B
-           |
-  A--------+----------C
-           |
-           B'
-``
+
+             B
+             |
+    A--------+----------C
+             |
+             B'
+
 The current implementation would place the collection point for B, B', below the line AC. While this will work, by simply travelling in a straight line on AC, an MDC would still be able to communicate with B and not have to travel over the longer AB'C path.
 
 This optimization has been implemented in wsnsims and appears to work well, though I have not collected raw data comparing the two methods at this time.
